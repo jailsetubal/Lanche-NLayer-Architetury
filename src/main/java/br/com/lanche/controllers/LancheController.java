@@ -37,9 +37,9 @@ public class LancheController {
     public LancheController() throws IOException {
         injetarDependencias();
 
-        Lanche lanche1 = new Lanche(1, "X-Burguer", 22, "C:\\Users\\Raquel\\OneDrive\\Documentos\\Jail\\LancheNLayer_v4\\produto_imagens\\x-burguer.jpg");
-        Lanche lanche2 = new Lanche(2, "X-Hamburguer", 12, "C:\\Users\\Raquel\\OneDrive\\Documentos\\Jail\\LancheNLayer_v4\\produto_imagens\\x-burguer.jpg");
-        Lanche lanche3 = new Lanche(3, "X-Bacon", 13, "C:\\Users\\Raquel\\OneDrive\\Documentos\\Jail\\LancheNLayer_v4\\produto_imagens\\x-burguer.jpg");
+        Lanche lanche1 = new Lanche(1, "X-Burguer", 22, "C:\\Users\\jssfilho\\Desktop\\Projetos\\Lanche-NLayer-Architetury\\produto_imagens\\x-burguer.jpg");
+        Lanche lanche2 = new Lanche(2, "X-Hamburguer", 12, "C:\\Users\\jssfilho\\Desktop\\Projetos\\Lanche-NLayer-Architetury\\produto_imagens\\x-burguer.jpg");
+        Lanche lanche3 = new Lanche(3, "X-Bacon", 13, "C:\\Users\\jssfilho\\Desktop\\Projetos\\Lanche-NLayer-Architetury\\produto_imagens\\x-burguer.jpg");
 
         this.lancheFacade.adicionar(lanche1);
         this.lancheFacade.adicionar(lanche2);
@@ -59,6 +59,11 @@ public class LancheController {
     @PostMapping("/")
     public void adicionarLanche(@RequestBody Lanche lanche) throws IOException {
         this.lancheFacade.adicionar(lanche);
+    }
+
+    @PutMapping("/{id}")
+    public void atualizarLanche(@PathVariable int id, @RequestBody Lanche lanche) throws IOException {
+        this.lancheFacade.atualizar(id, lanche);
     }
 
     @PostMapping("/produto/{idProduto}/quantidade/{quantidade}")
