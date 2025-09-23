@@ -52,13 +52,18 @@ public class LancheController {
     }
 
     @GetMapping("/{id}")
-    public Lanche getLanche(@PathVariable int id) throws IOException {
+    public Lanche buscarLanche(@PathVariable int id) throws IOException {
         return lancheFacade.buscarPorId(id);
     }
     
     @PostMapping("/")
     public void adicionarLanche(@RequestBody Lanche lanche) throws IOException {
         this.lancheFacade.adicionar(lanche);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deletarLanche(@PathVariable int id) throws IOException{
+        this.lancheFacade.excluir(id);
     }
 
     @PutMapping("/{id}")
